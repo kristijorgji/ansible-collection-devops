@@ -34,9 +34,11 @@ node_package_managers:
       YARN_CACHE_FOLDER: /yarn-cache
     install_args: "install --frozen-lockfile --prefer-offline --network-timeout 100000"
     activate_shell: >-
+      command -v corepack >/dev/null 2>&1 || npm install -g corepack;
       corepack enable && corepack prepare yarn@{{ node_pm_version }} --activate
     dockerfile_run: >-
-      RUN corepack enable && corepack prepare yarn@{{ node_pm_version }} --activate
+      RUN command -v corepack >/dev/null 2>&1 || npm install -g corepack;
+      corepack enable && corepack prepare yarn@{{ node_pm_version }} --activate
   pnpm:
     host_cache_dir: "{{ node_build_store_path }}"
     container_cache_dir: /pnpm-store
@@ -46,9 +48,11 @@ node_package_managers:
       CI: "1"
     install_args: "install --frozen-lockfile --prefer-offline"
     activate_shell: >-
+      command -v corepack >/dev/null 2>&1 || npm install -g corepack;
       corepack enable && corepack prepare pnpm@{{ node_pm_version }} --activate
     dockerfile_run: >-
-      RUN corepack enable && corepack prepare pnpm@{{ node_pm_version }} --activate
+      RUN command -v corepack >/dev/null 2>&1 || npm install -g corepack;
+      corepack enable && corepack prepare pnpm@{{ node_pm_version }} --activate
   npm:
     host_cache_dir: "~/.npm"
     container_cache_dir: /npm-cache
